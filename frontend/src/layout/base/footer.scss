@@ -1,0 +1,65 @@
+.base-layout-footer {
+  flex-shrink: 0;
+  display: grid;
+  gap: 8px;
+  margin: 10px 10px 0;
+  padding: 10px 4px 0;
+  border-top: 1px solid #3c4957;
+
+  .account {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 4px 8px;
+    color: #f9f4eb;
+    background: transparent;
+    border: 1px solid #65717e;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      background: #273a4f;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #efc8ad;
+      outline-offset: 2px;
+    }
+  }
+
+  .avatar {
+    flex-shrink: 0;
+    background: #efc8ad;
+    color: #5f2817;
+    font-weight: 700;
+  }
+
+  .username {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 760px) {
+  .base-layout-footer {
+    justify-items: end;
+    border: 0;
+    margin: 0 8px 8px;
+    padding: 0;
+
+    .account {
+      display: none;
+    }
+  }
+}

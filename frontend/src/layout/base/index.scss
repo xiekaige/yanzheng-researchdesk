@@ -1,0 +1,130 @@
+.base-layout {
+  --sidebar-width: 184px;
+  padding-inline-start: var(--sidebar-width);
+}
+
+.base-layout__sidebar {
+  position: fixed;
+  z-index: 1000;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-width);
+  background: var(--ink);
+  color: #f9f4eb;
+  display: flex;
+  flex-direction: column;
+
+  .base-layout__sidebar-main,
+  .base-layout__sidebar-main-content {
+    flex-grow: 1;
+    overflow: auto;
+  }
+
+  .base-layout__sidebar-main {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 14px;
+  }
+}
+
+.base-layout__logo {
+  background: none;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid #3c4957;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 16px;
+  margin-bottom: 14px;
+  text-align: left;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #efc8ad;
+    color: #5f2817;
+    font: 700 20px/1 "Songti SC", SimSun, serif;
+  }
+
+  .brand-name {
+    font: 700 25px/1 "Songti SC", SimSun, serif;
+    letter-spacing: 0.12em;
+  }
+}
+
+.base-layout__nav-header {
+  margin: 4px 8px;
+  padding: 10px 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:hover {
+    background: #273a4f;
+  }
+
+  .base-layout__nav-header-icon {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(0.9);
+  }
+
+  .base-layout__nav-header-title {
+    font-weight: 600;
+  }
+}
+
+.base-layout__content {
+  min-height: 100vh;
+}
+
+@media (max-width: 760px) {
+  .base-layout {
+    padding-inline-start: 0;
+  }
+
+  .base-layout__sidebar {
+    position: static;
+    width: auto;
+    flex-direction: row;
+    align-items: flex-start;
+
+    .base-layout__sidebar-main {
+      padding-bottom: 0;
+    }
+
+    .base-layout__sidebar-main-content {
+      display: flex;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      padding: 6px 0;
+    }
+  }
+
+  .base-layout__logo {
+    padding: 10px;
+    margin: 0;
+    border-bottom: 0;
+    gap: 6px;
+
+    .brand-name {
+      font-size: 19px;
+      white-space: nowrap;
+    }
+  }
+
+  .base-layout__nav-header {
+    margin: 0;
+    padding-inline: 5px;
+  }
+}

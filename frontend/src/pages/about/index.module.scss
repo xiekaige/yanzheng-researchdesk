@@ -1,0 +1,50 @@
+.about {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 42px) 46px;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 19px 0;
+  border-bottom: 1px solid var(--rule);
+  a { color: var(--copper); }
+}
+.brand {
+  font: 700 26px/1 "Songti SC", SimSun, serif;
+  color: var(--ink);
+}
+.hero {
+  margin-block: 24px 26px;
+  padding: clamp(22px, 4vw, 40px);
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: 14px;
+  h1 { margin: 0 0 8px; font: 700 clamp(29px, 4vw, 46px)/1.2 "Songti SC", SimSun, serif; }
+  p { color: #e5ded5; }
+}
+.about h2 { font-size: 20px; margin-bottom: 9px; }
+.about p { line-height: 1.65; margin: 0; }
+.pipeline, .details {
+  display: grid;
+  gap: 12px;
+}
+.pipeline {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 183px), 1fr));
+  list-style: none;
+  padding: 0;
+}
+.details {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  margin-top: 20px;
+}
+.pipeline li, .details > div {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 14px;
+}
+.pipeline h3 { margin: 0 0 5px; color: var(--copper); }
+.details .status { margin-top: 8px; color: var(--copper); }

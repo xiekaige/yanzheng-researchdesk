@@ -1,0 +1,46 @@
+.drawer {
+  background: #ede5d9;
+  border-inline-start: 1px solid var(--rule);
+  height: 100vh;
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  padding: 12px 0;
+
+  display: flex;
+  flex-direction: column;
+
+  .drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+
+    .drawer__title {
+      flex-grow: 1;
+      font-size: 22px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .drawer__close {
+      color: #aaa;
+      font-size: 12px;
+    }
+  }
+
+  .drawer__content {
+    padding: 12px 16px;
+    overflow: auto;
+  }
+}
+
+@media (max-width: 960px) {
+  .drawer {
+    position: static;
+    height: auto;
+    max-height: 540px;
+    border-inline-start: 0;
+    border-top: 1px solid var(--rule);
+  }
+}

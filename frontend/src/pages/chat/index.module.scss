@@ -1,0 +1,25 @@
+.chat-page {
+  padding: 28px clamp(12px, 3vw, 36px);
+  max-width: 1040px;
+  margin: 0 auto;
+
+  .chat-page__header {
+    font-family: "Songti SC", SimSun, serif;
+    font-weight: 700;
+    font-size: clamp(18px, 2.1vw, 26px);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 14px;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-start;
+    align-items: center;
+
+    .chat-page__header-title {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}

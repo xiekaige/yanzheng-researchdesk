@@ -1,0 +1,32 @@
+:root {
+  --paper: #f5f1e9;
+  --surface: #fffdf9;
+  --ink: #172739;
+  --muted: #5d6470;
+  --rule: #e2d9cd;
+  --copper: #a44928;
+  --copper-hover: #84391f;
+  --tint: #f5e4d8;
+  --lift: 0 12px 28px rgba(36, 24, 14, 0.07);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  font-family:
+    Inter,
+    Pingfang SC,
+    Microsoft Yahei,
+    sans-serif;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.scrollbar-style {
+  scrollbar-width: thin;
+}
+.scrollbar-style::-webkit-scrollbar {
+  width: 8px;
+}
