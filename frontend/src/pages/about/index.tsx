@@ -19,7 +19,7 @@ export default function About() {
       </header>
       <section className={styles.hero} aria-labelledby="project-title">
         <h1 id="project-title">研报问答与深度研究</h1>
-        <p>课程项目二次开发，将研报检索、联网核对与多轮追问放在同一个工作台。</p>
+        <p>一个支持研报检索、联网核对与多轮追问的工作台。</p>
       </section>
       <section aria-labelledby="pipeline-title">
         <h2 id="pipeline-title">从 PDF 到带引文的回答</h2>
