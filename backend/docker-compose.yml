@@ -1,0 +1,99 @@
+name: researchdesk
+services:
+  api:
+    image: researchdesk-api:local
+    entrypoint: ["/bin/bash", "/app/start.sh"]
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    hostname: rag-research-api
+    environment:
+      - HF_ENDPOINT=https://hf-mirror.com
+      - DATABASE_URL=postgresql://postgres:pg123456@pg:5432/rag_research
+      - ES_HOST=http://es01:9200
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_DB=0
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:8001:8000"  # 只保留应用服务的端口映射
+    volumes:
+      - ./app:/app
+      - ./nltk_data:/usr/local/nltk_data
+    command: ["uvicorn", "app_main:app", "--host", "0.0.0.0", "--port", "8000"]
+    restart: unless-stopped
+    depends_on:
+      - pg
+      - es01
+      - redis
+    networks:
+      - ragnet
+
+  es01:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.3
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    env_file: .env
+    environment:
+      - node.name=es01
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD}
+      - bootstrap.memory_lock=false
+      - discovery.type=single-node
+      - xpack.security.enabled=true
+      - xpack.security.http.ssl.enabled=false
+      - xpack.security.transport.ssl.enabled=false
+      - cluster.routing.allocation.disk.watermark.low=5gb
+      - cluster.routing.allocation.disk.watermark.high=3gb
+      - cluster.routing.allocation.disk.watermark.flood_stage=2gb
+      - TZ=${TIMEZONE}
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    mem_limit: ${MEM_LIMIT}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    healthcheck:
+      test: ["CMD-SHELL", "curl http://localhost:9200"]
+      interval: 10s
+      timeout: 10s
+      retries: 120
+    restart: on-failure
+    networks:
+      - ragnet
+
+  pg:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_PASSWORD=pg123456
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=rag_research
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+    networks:
+      - ragnet
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redisdata:/data
+    restart: unless-stopped
+    networks:
+      - ragnet
+
+volumes:
+  esdata:
+    driver: local
+  pgdata:
+    driver: local
+  redisdata:
+    driver: local
+
+networks:
+  ragnet:
+    driver: bridge
+
